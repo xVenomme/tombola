@@ -91,7 +91,7 @@ input,select{min-height:44px;border:2px solid #c9aaa6;border-radius:8px;padding:
 <div>
 <h2>Come si gioca</h2>
 <ol>
-<li>Una persona sola apre il <b>Tabellone</b>, estrae i numeri e li chiama a voce. Li vede solo lei.</li>
+<li>Una persona sola apre il <b>Tabellone</b>, segna chi ha quali cartelle, estrae i numeri e li chiama a voce. Li vede solo lei.</li>
 <li>Gli altri aprono la stessa pagina, scelgono le loro <b>Cartelle</b> per numero e toccano i numeri che sentono.</li>
 <li>Chi fa ambo, terno, quaterna, cinquina o tombola lo grida e dice il <b>numero della cartella</b>: il tabellone controlla se è valido.</li>
 </ol>
@@ -113,7 +113,8 @@ input,select{min-height:44px;border:2px solid #c9aaa6;border-radius:8px;padding:
 #board>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:8px;background:#f9eeeb;padding:2px}
 #board i{font-style:normal;margin:1px;aspect-ratio:1;display:grid;place-items:center;font-family:var(--slab);font-size:clamp(14px,4vw,16px);color:#8a6a6a;border-radius:50%;line-height:1}
 #board i.on{background:radial-gradient(circle at 32% 24%,#f0727c,#c0162a 38%,#940b18);color:#fff}#board>div:nth-child(4n+2) i.on,#board>div:nth-child(4n+3) i.on{background:radial-gradient(circle at 32% 24%,#5fbf85,#187a42 38%,#0d5a2d)}#board i.now,#board>div:nth-child(n) i.now{background:radial-gradient(circle at 32% 24%,#fff3c4,#ffc928 45%,#e6a800);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
-#prz{list-style:none;margin:10px 0 0;padding:0}#prz li{display:flex;align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--line);padding:2px 0}#prz li.act{font-weight:700}#prz h3{font-size:18px;width:104px}#prz .e{width:66px;font-variant-numeric:tabular-nums}#prz .w{flex:1;overflow-wrap:anywhere;color:var(--soft)}#prz .act .w{color:var(--ink)}#prz button{padding:4px 10px;font-size:14px}
+#prz{list-style:none;margin:10px 0 0;padding:0}#prz li{display:flex;align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--line);padding:2px 0}#prz li.act{font-weight:700}#prz h3{font-size:18px;width:104px}#prz .e{width:66px;font-variant-numeric:tabular-nums}#prz .w{flex:1;overflow-wrap:anywhere;color:var(--soft)}#prz .act .w{color:var(--ink)}#prz button{padding:4px 12px;font-size:15px;flex:none}#prz small{display:block;font-weight:400;font-size:14px}
+#ing{display:flex;align-items:center;gap:14px;margin-top:14px;padding:10px 16px}#ing b{font:400 38px/1 var(--slab);color:#14703c}#ing span{flex:1;line-height:1.25}
 #tab h2,#car h2,dialog h2{font-size:21px}
 .set{display:grid;gap:12px;margin-top:12px}.set .r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}.set label{font-size:15px;font-weight:600}
 .chk{display:flex;align-items:center;gap:12px;min-height:44px}.chk input{width:24px;height:24px;min-height:0;flex:none;accent-color:#b5121f;margin:0}
@@ -132,14 +133,15 @@ input,select{min-height:44px;border:2px solid #c9aaa6;border-radius:8px;padding:
 <div aria-live="polite"><p id="sm1"></p><p id="sm2"></p><p id="pal"></p></div>
 <div class="last"><div id="l5" style="display:flex;gap:6px"></div><span id="cnt"></span><button class="line" id="undo">Annulla</button></div>
 </section>
-<div id="won" role="status" hidden><p id="wonT"></p><button id="wonB">Assegna</button></div>
+<div id="won" role="status" hidden><p id="wonT"></p><button id="wonB">Segna</button></div>
+<section class="paper" id="ing"><b id="nc">0</b><span id="ncT"></span><button class="go" id="regB">Segna cartelle</button></section>
 </div>
 <div class="rr"><section class="paper" id="board" aria-label="Numeri da 1 a 90"></section></div>
 <div class="m">
 <section class="paper sec"><h2>Premi</h2><ul id="prz"></ul></section>
 <section class="paper sec"><h2>Impostazioni</h2>
 <div class="set">
-<div class="r"><label for="price">Prezzo a cartella (€)<input id="price" inputmode="decimal" placeholder="es. 0,20" autocomplete="off"></label><label for="ncar">Cartelle vendute<input id="ncar" inputmode="numeric" placeholder="es. 12" autocomplete="off"></label></div>
+<label for="price">Prezzo a cartella (€)<input id="price" inputmode="decimal" placeholder="es. 0,20" autocomplete="off"></label>
 <p class="note" id="mp"></p>
 <label class="chk"><input type="checkbox" id="oB">Il tabellone gioca con le sue 6 cartelle</label>
 <label class="chk"><input type="checkbox" id="oV">Fai leggere i numeri al telefono</label>
@@ -154,7 +156,7 @@ input,select{min-height:44px;border:2px solid #c9aaa6;border-radius:8px;padding:
 </main>
 
 <style>
-#pick h2{font-size:26px;margin-bottom:6px}#pick .n{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:7px;margin:14px 0}#pick .n button{font:400 20px/1 var(--slab);min-height:48px;padding:0;background:#f7e7e3}#pick .n button:nth-child(n+61){font-size:16px}#pick .n button[aria-pressed=true]{background:radial-gradient(circle at 32% 24%,#5fbf85,#187a42 38%,#0d5a2d);color:#fff}
+#pick h2{font-size:26px;margin-bottom:6px}.n{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:7px;margin:14px 0}.n button{font:400 20px/1 var(--slab);min-height:48px;padding:0;background:#f7e7e3}.n button:nth-child(n+61){font-size:16px}.n button[aria-pressed=true]{background:radial-gradient(circle at 32% 24%,#5fbf85,#187a42 38%,#0d5a2d);color:#fff}
 #more{display:flex;gap:10px;align-items:end}#more label{flex:1;font-size:15px;font-weight:600}#more button{flex:none}
 #take{position:sticky;bottom:12px;z-index:2;width:100%;min-height:58px;font-size:20px;margin-top:16px}
 #cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}#cards>.card{max-width:560px;width:100%;justify-self:center}
@@ -174,15 +176,21 @@ dialog{border:0;border-radius:16px;padding:18px;width:min(520px,calc(100vw - 24p
 dialog .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}dialog .hd h2{flex:1}
 label[for=code]{display:block;margin-bottom:10px}.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}#ask{width:min(400px,calc(100vw - 32px));padding:22px}#ask h2{font-size:28px}#ask p{margin:10px 0 18px;font-size:17px}.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px}.ab button{min-height:54px;font-size:18px}#aY{background:#b5121f;color:#fff;box-shadow:0 4px 0 #6f0a13}#code{font:400 30px/1 var(--slab);text-align:center;min-height:60px}
 #res{margin-top:14px;display:grid;gap:12px}#res .card{box-shadow:none}#vm{font-weight:600;font-size:18px}#vm.ok{background:#1c7a45;color:#fff;border-radius:10px;padding:10px 14px}#vm.no{background:#f7dcd8;border-radius:10px;padding:10px 14px}
-#asg{display:grid;gap:14px}#who{margin-top:10px}
+.n button.alt{background:radial-gradient(circle at 32% 24%,#f0727c,#c0162a 38%,#940b18);color:#fff}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ch button{padding:6px 14px;background:#f7e7e3;overflow-wrap:anywhere;text-align:left}.ch button[aria-pressed=true]{background:#14703c;color:#fff}.ch b{font:400 19px/1 var(--slab);margin-right:6px}
+.inr{display:flex;gap:10px;align-items:end;margin-top:12px}.inr label{flex:1;font-weight:600;font-size:15px}.inr button{flex:none}
+.big{width:100%;min-height:56px;font-size:19px;margin-top:14px}#asg{display:grid;gap:12px}#asg button{min-height:54px;font-size:19px}
+#tot{font:400 34px/1.05 var(--slab);color:#14703c}#rm{border-radius:10px;padding:10px 14px;background:#eaf4ec;margin-top:12px;font-weight:600;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}#rm span{flex:1 1 180px}#rm.no{background:#f7dcd8}#rm button{background:#fff;padding:6px 12px}
+#ppl{list-style:none;padding:0;margin:14px 0 0}#ppl li{display:flex;gap:12px;border-top:1px solid var(--line);padding:9px 0}#ppl i{font-style:normal;font-weight:600}#ppl b{flex:1;overflow-wrap:anywhere}#ppl span{flex:1.3;overflow-wrap:anywhere}
+@media(max-width:640px){dialog:not(#ask){margin-top:12px}}
 </style>
 <main id="car" hidden>
 <div class="wrap">
 <div class="bar"><button class="ghost home">Inizio</button><h1>Le tue cartelle</h1></div>
-<div id="pick"><section class="paper"><h2>Scegli le tue cartelle</h2><p>Tocca i numeri che vuoi e dilli ad alta voce: la stessa cartella non può averla un’altra persona.</p><div class="n"></div>
+<div id="pick"><section class="paper"><h2>Scegli le tue cartelle</h2><p>Tocca i numeri che vuoi e dilli a chi ha il tabellone: li segna lui e ti avvisa se una cartella è già presa.</p><div class="n"></div>
 <form id="more"><label for="moreN">Un altro numero, fino a 9999<input id="moreN" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="es. 125"></label><button class="line">Aggiungi</button></form></section>
 <button class="go" id="take"></button></div>
-<p id="hint">Ascolta chi ha il tabellone e tocca il numero su ogni cartella che ce l’ha. Tocca ancora per toglierlo.</p>
+<p id="hint">Fai segnare al tabellone <b id="mine"></b>. Poi ascolta i numeri e toccali sulle cartelle che li hanno.</p>
 <div id="cards"></div>
 <div id="yes" role="status" hidden><div><h2 id="yT"></h2><p>Gridalo e di’ che hai la <b id="yC"></b></p></div><button id="yX">Chiudi</button></div>
 <div class="tools" id="tools">
@@ -195,10 +203,30 @@ label[for=code]{display:block;margin-bottom:10px}.cr{display:grid;grid-template-
 
 <dialog id="dlg" aria-labelledby="dT">
 <div class="hd"><h2 id="dT">Verifica cartella</h2><button class="line" id="dX">Chiudi</button></div>
-<form id="cf"><label for="code">Numero della cartella</label>
+<form id="cf"><label for="code">Tocca la cartella o scrivi il suo numero</label>
+<div class="ch" id="vch"></div>
 <div class="cr"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="es. 7"><button class="go">Controlla</button></div></form>
-<div id="res"><p id="vm" role="status" hidden></p><div id="vc"></div>
-<form id="asg" hidden><label for="who">Chi ha vinto? Se siete in più, scrivi tutti i nomi<input id="who" autocomplete="off" maxlength="60"></label><button class="go" id="asB"></button></form></div>
+<div id="res"><p id="vm" role="status" hidden></p><div id="asg"></div><div id="vc"></div></div>
+</dialog>
+
+<dialog id="win" aria-labelledby="wT">
+<div class="hd"><h2 id="wT"></h2><button class="line" id="wX">Chiudi</button></div>
+<p>Tocca chi ha vinto. Se sono in più, toccali tutti.</p>
+<div class="ch" id="wch"></div>
+<form class="inr" id="wf"><label for="wn">Un altro nome<input id="wn" maxlength="24" autocomplete="off" placeholder="es. Zio Carlo"></label><button class="line">Aggiungi</button></form>
+<button class="go big" id="wS"></button><button class="line big" id="wD">Rimetti in palio</button>
+</dialog>
+
+<dialog id="reg" aria-labelledby="gT">
+<div class="hd"><h2 id="gT">Cartelle in gioco</h2><button class="line" id="gX">Fatto</button></div>
+<p id="tot"></p>
+<form class="inr" id="gn"><label for="rn">Di chi sono le cartelle?<input id="rn" maxlength="24" autocomplete="off" placeholder="es. Nonna"></label><button type="button" class="line" id="gnew">Altra persona</button></form>
+<div class="ch" id="gch"></div>
+<div id="rm" role="status"><span id="rmT"></span><button id="rmB">Libera</button></div>
+<div class="n" id="gg"></div>
+<form class="inr" id="gf"><label for="gx">Un altro numero, fino a 9999<input id="gx" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="es. 125"></label><button class="line">Segna</button></form>
+<ul id="ppl"></ul>
+<button class="line big" id="gD">Libera tutte le cartelle</button>
 </dialog>
 
 <script>
@@ -315,9 +343,9 @@ const has=(b,p)=>p===4?b.all===15:b.n>=P[p][1];
 const lvl=b=>b.all===15?4:Math.min(b.n,5)-2;
 const SEC=R(6).map(s=>R(3).map(k=>R(5).map(i=>(s>>1)*30+k*10+(s%2?6:1)+i)));
 
-const fresh=()=>({T:{drawn:[],wins:{},price:"",ncar:"",board:true,voice:false,smorfia:true,auto:0},C:{list:[]}});
+const fresh=()=>({T:{drawn:[],wins:{},reg:{},price:"",board:true,voice:false,smorfia:true,auto:0},C:{list:[]}});
 let S=fresh();
-const load=d=>{if(d&&d.T&&d.C)S={T:{...fresh().T,...d.T},C:{...fresh().C,...d.C}}};
+const load=d=>{if(d&&d.T&&d.C)S={T:{...fresh().T,...d.T},C:{...fresh().C,...d.C}};for(const i in S.T.wins)if(!Array.isArray(S.T.wins[i]))S.T.wins[i]=[String(S.T.wins[i])]};
 try{load(JSON.parse(localStorage.getItem(K)))}catch{}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
 
@@ -329,13 +357,15 @@ const say=t=>{if(!S.T.voice)return;const y=self.speechSynthesis;
 $("#board").innerHTML=SEC.map(s=>`<div>${s.flat().map(n=>`<i data-n="${n}">${n}</i>`).join("")}</div>`).join("");
 const active=()=>P.findIndex((_,i)=>!(i in S.T.wins));
 const euro=c=>(c/100).toLocaleString("it-IT",{style:"currency",currency:"EUR"});
-const pot=()=>{const p=Math.round(parseFloat(S.T.price.replace(",","."))*100)||0,n=(parseInt(S.T.ncar)||0)+(S.T.board?6:0),t=p>0&&n>0?p*n:0;
+const pot=()=>{const p=Math.round(parseFloat(S.T.price.replace(",","."))*100)||0,n=Object.keys(S.T.reg).length+(S.T.board?6:0),t=p>0&&n>0?p*n:0;
   const a=Q.map(q=>Math.floor(t*q/500)*5);return{t,n,p,a:[...a,t-a.reduce((x,y)=>x+y)]}};
 let timer=0;
 const stop=()=>{clearInterval(timer);timer=0;btn()};
 const btn=()=>{const b=$("#draw"),end=S.T.drawn.length>89;b.disabled=end;b.textContent=end?"Numeri finiti":timer?"Pausa":+S.T.auto?"Avvia":"Estrai"};
-const boardWin=()=>{const p=active();if(!S.T.board||p<0)return null;const d=new Set(S.T.drawn);
-  for(const s of SEC){const b=best(s,d);if(has(b,p))return{p,nums:p===4?null:s[b.i].filter(n=>d.has(n))}}return null};
+const li=a=>new Intl.ListFormat("it").format(a);
+const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const boardWin=()=>{if(!S.T.board)return null;const d=new Set(S.T.drawn);
+  for(const p of R(5)){if(p in S.T.wins)continue;for(const s of SEC){const b=best(s,d);if(has(b,p))return{p,nums:p===4?null:s[b.i].filter(n=>d.has(n))}}}return null};
 const rT=()=>{const T=S.T,n=T.drawn.at(-1),p=active(),m=pot(),d=new Set(T.drawn);
   $("#big").textContent=n??"";
   $("#sm1").textContent=!n?"Si comincia":T.smorfia?SM[n-1][0]:"Numero "+n;
@@ -345,10 +375,11 @@ const rT=()=>{const T=S.T,n=T.drawn.at(-1),p=active(),m=pot(),d=new Set(T.drawn)
   $("#cnt").textContent=T.drawn.length?T.drawn.length+" su 90":"";$("#undo").hidden=!n;
   for(const i of document.querySelectorAll("#board i")){const k=+i.dataset.n;i.className=k===n?"now":d.has(k)?"on":""}
   const w=boardWin();$("#won").hidden=!w;if(w)$("#wonT").textContent=`Il tabellone ha fatto ${P[w.p][0].toLowerCase()}${w.nums?" con "+w.nums.join(", "):""}.`;
-  $("#prz").replaceChildren(...P.map(([name],i)=>{const li=document.createElement("li"),E=(t,c,x)=>{const e=document.createElement(t);e.className=c;e.textContent=x;li.append(e);return e};
-    if(i===p)li.className="act";E("h3","",name);if(m.t)E("span","e",euro(m.a[i]));E("span","w",i in T.wins?T.wins[i]:i===p?"In palio adesso":"");
-    if(i in T.wins)E("button","line","Togli").onclick=()=>{stop();ask(`${name}: togli il premio a ${S.T.wins[i]}. Torna in palio.`,"Sì, togli",()=>{delete S.T.wins[i];save();rT()})};return li}));
-  $("#mp").textContent=m.t?`Montepremi ${euro(m.t)}: ${m.n} cartelle${T.board?", comprese le 6 del tabellone":""}. Alla tombola va la parte più grande.`:"Scrivi prezzo e cartelle per dividere il montepremi. Lascia vuoto se giocate senza soldi.";
+  const N=Object.keys(T.reg).length;$("#nc").textContent=N;$("#ncT").textContent=N===1?"cartella in gioco":"cartelle in gioco";
+  $("#prz").replaceChildren(...P.map(([name],i)=>{const l=E("li",i===p?"act":""),w=T.wins[i];l.append(E("h3","",name));if(m.t)l.append(E("span","e",euro(m.a[i])));
+    const s=E("span","w",w?li(w):i===p?"In palio":"");if(w&&w.length>1&&m.t)s.append(E("small","",euro(Math.floor(m.a[i]/w.length))+" a testa"));
+    const b=E("button","line",w?"Modifica":"Segna");b.setAttribute("aria-label",(w?"Modifica ":"Segna ")+name.toLowerCase());b.onclick=()=>openWin(i);l.append(s,b);return l}));
+  $("#mp").textContent=m.t?`Montepremi ${euro(m.t)}: ${m.n} cartelle${T.board?", comprese le 6 del tabellone":""}. Alla tombola va la parte più grande.`:"Con il prezzo e le cartelle segnate, il montepremi si divide da solo. Lascia vuoto se giocate senza soldi.";
   btn()};
 const draw=()=>{const T=S.T,left=R(90).map(i=>i+1).filter(n=>!T.drawn.includes(n));if(!left.length)return stop();
   const n=left[rnd(left.length)],was=!!boardWin();T.drawn.push(n);save();
@@ -357,34 +388,73 @@ const draw=()=>{const T=S.T,left=R(90).map(i=>i+1).filter(n=>!T.drawn.includes(n
   say(n+(T.smorfia?". "+SM[n-1][1]:"")+(w&&!was?`. ${P[w.p][0]} al tabellone!`:""))};
 $("#draw").onclick=()=>{if(timer)return stop();draw();if(+S.T.auto&&S.T.drawn.length<90&&$("#won").hidden){timer=setInterval(draw,S.T.auto*1e3);btn()}};
 $("#undo").onclick=()=>{stop();ask(`Il ${S.T.drawn.at(-1)} torna nel panariello, come se non fosse uscito.`,"Sì, annulla",()=>{S.T.drawn.pop();save();rT()})};
-$("#wonB").onclick=()=>{const w=boardWin();if(w)S.T.wins[w.p]="Tabellone";save();rT();party()};
-for(const[id,k]of[["price","price"],["ncar","ncar"]])$("#"+id).oninput=e=>{S.T[k]=e.target.value;save();rT()};
+$("#wonB").onclick=()=>{const w=boardWin();if(w)openWin(w.p,"Tabellone")};
+$("#price").oninput=e=>{S.T.price=e.target.value;save();rT()};
 for(const[id,k]of[["oB","board"],["oV","voice"],["oS","smorfia"]])$("#"+id).onchange=e=>{S.T[k]=e.target.checked;save();rT()};
 $("#auto").onchange=e=>{S.T.auto=+e.target.value;stop();save()};
 /* "Sei sicuro?" prima di tutto ciò che cancella qualcosa */
 let then=null;const ask=(text,yes,fn)=>{$("#aP").textContent=text;$("#aY").textContent=yes;then=fn;$("#ask").showModal();$("#aN").focus()};
 $("#aN").onclick=()=>$("#ask").close();$("#aY").onclick=()=>{const f=then;$("#ask").close();f?.()};
-$("#ask").onclick=e=>{if(e.target===$("#ask"))$("#ask").close()};
-$("#newT").onclick=()=>{stop();ask("Tutti i numeri estratti e i premi assegnati si cancellano.","Sì, nuova partita",()=>{S.T.drawn=[];S.T.wins={};save();rT();scrollTo(0,0)})};
+$("#newT").onclick=()=>{stop();ask("I numeri estratti e i premi segnati si cancellano. Le cartelle in gioco restano.","Sì, nuova partita",()=>{S.T.drawn=[];S.T.wins={};save();rT();scrollTo(0,0)})};
 
 /* disegno di una cartella */
 const grid=(code,tag)=>card(code).flat().map(n=>n?`<${tag} data-n="${n}"${tag==="button"?' type="button"':""}>${n}</${tag}>`:"<i></i>").join("");
 const paint=(el,code,set)=>{const g=card(code),b=best(g,set),full=b.all===15;
   for(const x of el.querySelectorAll("[data-n]")){const n=+x.dataset.n,on=set.has(n);x.className=on?(full||(b.n>1&&g[b.i].includes(n))?"on win":"on"):"";if(x.tagName==="BUTTON")x.setAttribute("aria-pressed",on)}return b};
 
+/* registro delle cartelle: numero -> nome */
+const people=()=>[...new Set(Object.values(S.T.reg))].filter(Boolean).sort((a,b)=>a.localeCompare(b,"it"));
+const own=c=>S.T.reg[c]||"Cartella "+c,by=n=>Object.keys(S.T.reg).filter(c=>S.T.reg[c]===n);
+const who=()=>{const t=$("#rn").value.trim();return people().find(n=>n.toLowerCase()===t.toLowerCase())||t};
+const chip=(t,on,fn)=>{const b=E("button","",t);b.type="button";if(on!=null)b.setAttribute("aria-pressed",on);b.onclick=fn;return b};
+let clash="";
+const tell=(t,no="")=>{clash=no;$("#rm").className=no?"no":"";$("#rmT").textContent=t;$("#rmB").hidden=!no;$("#rmB").textContent="Libera la "+no};
+const rG=()=>{const g=S.T.reg,K=Object.keys(g),me=who(),pp=people(),pr=pot().p;
+  $("#tot").textContent=K.length===1?"1 cartella":K.length+" cartelle";
+  $("#gch").replaceChildren(...pp.map(n=>chip(n,n===me,()=>{$("#rn").value=n;tell(`Tocca le cartelle di ${n}.`);rG()})));
+  $("#gg").innerHTML=[...R(60).map(i=>String(i+1)),...K.filter(c=>+c>60)].map(c=>`<button type="button" data-q="${c}" aria-label="Cartella ${c}${c in g?", presa":""}" aria-pressed="${c in g&&g[c]===me}" class="${c in g&&g[c]!==me?"alt":""}">${c}</button>`).join("");
+  const rows=pp.map(n=>[n,by(n)]);if(by("").length)rows.push(["Senza nome",by("")]);
+  $("#ppl").replaceChildren(...rows.map(([n,a])=>{const l=E("li");l.append(E("b","",n),E("span","",a.join(", ")));if(pr)l.append(E("i","",euro(pr*a.length)));return l}));
+  $("#gD").hidden=!K.length};
+const mark=c=>{const g=S.T.reg,me=who();if(c in g)tell(g[c]?`La ${c} è già presa da ${g[c]}.`:`La ${c} è già presa.`,c);
+  else{g[c]=me;$("#rn").value=me;save();tell(`Cartella ${c} segnata${me?" a "+me:""}.`)}rG();rT()};
+$("#regB").onclick=()=>{stop();$("#rn").value="";tell("Scrivi un nome e tocca le sue cartelle. In rosso quelle già prese da altri.");rG();$("#reg").showModal();$("#gX").focus()};
+$("#gX").onclick=()=>$("#reg").close();
+$("#gg").onclick=e=>{const b=e.target.closest("button");if(b)mark(b.dataset.q)};
+$("#rn").oninput=()=>{const n=who();tell(n?`Tocca le cartelle di ${n}.`:"Scrivi un nome e tocca le sue cartelle.");rG()};
+$("#gn").onsubmit=e=>{e.preventDefault();$("#rn").blur()};
+$("#gnew").onclick=()=>{$("#rn").value="";tell("Scrivi un nome e tocca le sue cartelle.");rG();$("#rn").focus()};
+$("#gf").onsubmit=e=>{e.preventDefault();const c=num($("#gx").value);if(c){$("#gx").value="";mark(c);$("#rm").scrollIntoView({block:"nearest"})}};
+$("#rmB").onclick=()=>{const c=clash;ask(`La cartella ${c}${S.T.reg[c]?" di "+S.T.reg[c]:""} torna libera.`,"Sì, libera",()=>{delete S.T.reg[c];save();tell(`Cartella ${c} libera.`);rG();rT()})};
+$("#gD").onclick=()=>ask("Tutte le cartelle tornano libere e si cancellano i nomi.","Sì, libera tutte",()=>{S.T.reg={};save();$("#rn").value="";tell("Scrivi un nome e tocca le sue cartelle.");rG();rT()});
+
+/* premi segnati a mano o dopo la verifica */
+let wi=0,ws=[],extra=[];
+const rW=()=>{const n=P[wi][0].toLowerCase();$("#wT").textContent=(wi in S.T.wins?"Modifica: ":"Chi ha fatto ")+n+(wi in S.T.wins?"":"?");
+  const all=[...new Set([...people(),...by("").map(c=>"Cartella "+c),...(S.T.board?["Tabellone"]:[]),...extra,...ws])];
+  $("#wch").replaceChildren(...all.map(x=>chip(x,ws.includes(x),()=>{ws=ws.includes(x)?ws.filter(y=>y!==x):[...ws,x];rW()})));
+  $("#wS").disabled=!ws.length;$("#wS").textContent=ws.length?`Segna ${n} a ${li(ws)}`:"Scegli chi ha vinto";$("#wD").hidden=!(wi in S.T.wins)};
+const openWin=(i,name)=>{stop();wi=i;ws=[...S.T.wins[i]||[]];extra=[];if(name&&!ws.includes(name))ws.push(name);$("#wn").value="";rW();$("#win").showModal();(ws.length?$("#wS"):$("#wX")).focus()};
+$("#wf").onsubmit=e=>{e.preventDefault();const n=$("#wn").value.trim();if(!n)return;extra.push(n);if(!ws.includes(n))ws.push(n);$("#wn").value="";$("#wn").blur();rW()};
+$("#wS").onclick=()=>{const t=$("#wn").value.trim();if(t&&!ws.includes(t))ws.push(t);const isNew=!(wi in S.T.wins);S.T.wins[wi]=ws;save();rT();$("#win").close();$("#dlg").close();if(isNew)party()};
+$("#wD").onclick=()=>ask(`${P[wi][0]} torna in palio.`,"Sì, rimetti",()=>{delete S.T.wins[wi];save();rT();$("#win").close()});
+$("#wX").onclick=()=>$("#win").close();
+
 /* verifica */
-const check=()=>{const c=num($("#code").value),m=$("#vm"),v=$("#vc");v.replaceChildren();$("#asg").hidden=true;m.hidden=!c;m.className="no";if(!c)return;
+const clean=()=>{$("#vm").hidden=true;$("#asg").replaceChildren();$("#vc").replaceChildren()};
+const check=c=>{clean();if(!c)return;const m=$("#vm"),v=$("#vc"),T=S.T;m.hidden=false;m.className="no";
   v.innerHTML=`<div class="card" style="--k:${col(c)}"><div class="grid">${grid(c,"span")}</div></div>`;
-  const b=paint(v,c,new Set(S.T.drawn)),l=lvl(b),p=active(),got=l>=0?P[l][0]:"";
-  if(p<0){m.textContent="I premi sono già stati tutti assegnati.";return}
-  // chi supera il premio in palio lo vince comunque
-  if(has(b,p)){m.className="ok";m.textContent=p===4?"Tombola valida!":`${P[p][0]} valido nella riga ${b.i+1}!`.replace(/^(Quaterna|Cinquina) valido/,"$1 valida");$("#asg").hidden=false;$("#asB").textContent="Assegna "+P[p][0].toLowerCase()}
-  else m.textContent=p===4?`Non è tombola: mancano ${15-b.all} numeri.`:`Niente ${P[p][0].toLowerCase()}: la riga migliore ha ${b.n===1?"1 numero uscito":b.n+" numeri usciti"}.`};
-$("#chk").onclick=()=>{stop();$("#code").value="";$("#who").value="";check();$("#dlg").showModal();$("#code").focus()};
-$("#dX").onclick=()=>$("#dlg").close();$("#dlg").onclick=e=>{if(e.target===$("#dlg"))$("#dlg").close()};
-$("#code").oninput=()=>{$("#vm").hidden=$("#asg").hidden=true;$("#vc").replaceChildren()};
-$("#cf").onsubmit=e=>{e.preventDefault();check();if($("#asg").hidden)$("#code").select();else $("#who").focus()};
-$("#asg").onsubmit=e=>{e.preventDefault();const p=active();if(p>=0)S.T.wins[p]=$("#who").value.trim()||"Cartella "+num($("#code").value);save();rT();$("#dlg").close();party()};
+  const b=paint(v,c,new Set(T.drawn)),l=lvl(b),open=R(5).filter(i=>!(i in T.wins)&&has(b,i)),stray=Object.keys(T.reg).length&&!(c in T.reg);
+  m.textContent=`${own(c)==="Cartella "+c?own(c):`Cartella ${c} di ${own(c)}`}: `+(l>=0?(l===4?"tombola":`${P[l][0].toLowerCase()} nella riga ${b.i+1}`)+(open.length?"!":`, ma il premio è già di ${li(T.wins[l]||[])}.`)
+    :b.all?`ancora niente, la riga migliore ha ${b.n} numero uscito.`:"non è ancora uscito nessun suo numero.")+(stray?" Attenzione: non è tra le cartelle in gioco.":"");
+  if(open.length&&!stray)m.className="ok";
+  $("#asg").replaceChildren(...open.reverse().map(i=>{const x=E("button","go","Segna "+P[i][0].toLowerCase());x.type="button";x.onclick=()=>openWin(i,own(c));return x}));
+  $("#code").blur();m.scrollIntoView({block:"nearest"})};
+$("#chk").onclick=()=>{stop();const K=Object.keys(S.T.reg);$("#code").value="";clean();
+  $("#vch").replaceChildren(...K.map(c=>{const x=chip("",null,()=>{$("#code").value=c;check(c)});x.append(E("b","",c),S.T.reg[c]);return x}));$("#vch").hidden=!K.length;
+  $("#dlg").showModal();(K.length?$("#dX"):$("#code")).focus()};
+$("#dX").onclick=()=>$("#dlg").close();
+$("#cf").onsubmit=e=>{e.preventDefault();check(num($("#code").value))};
 
 /* stelle che cadono quando si vince */
 const party=()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const w=document.createElement("div");w.innerHTML=R(26).map(()=>`<i class="star" style="left:${rnd(96)}%;animation-delay:${rnd(9)/10}s;scale:${.5+rnd(8)/10}"></i>`).join("");document.body.append(w);setTimeout(()=>w.remove(),4200)};
@@ -398,7 +468,7 @@ const top5=()=>{return S.C.list.reduce((a,x)=>{const l=lvl(best(card(x.c),mk(x))
 let high=-1;
 const rM=()=>{document.querySelectorAll("#cards .card").forEach(el=>{const b=paint(el,el.dataset.c,mk(byC(el.dataset.c))),l=lvl(b);
   el.querySelector("footer").textContent=b.all===15?"Tombola!":(l>=0?`${P[l][0]} nella riga ${b.i+1}. `:"")+(b.all>=10?`Alla tombola ${b.all===14?"manca 1 numero":"mancano "+(15-b.all)+" numeri"}.`:b.all?`${b.all} ${b.all===1?"numero segnato":"numeri segnati"} su 15.`:"Nessun numero segnato.")})};
-const rC=()=>{const L=S.C.list;if(!L.length&&!sel)sel=[];const no=!!sel;if(no)rP();$("#cards").hidden=no;$("#pick").hidden=!no;$("#hint").hidden=no;$("#tools").hidden=no;
+const rC=()=>{const L=S.C.list;if(!L.length&&!sel)sel=[];const no=!!sel;if(no)rP();$("#cards").hidden=no;if(!no)$("#mine").textContent=(L.length===1?"la cartella ":"le cartelle ")+li(L.map(x=>x.c));$("#pick").hidden=!no;$("#hint").hidden=no;$("#tools").hidden=no;
   $("#cards").innerHTML=L.map(x=>`<article class="card" data-c="${x.c}" style="--k:${col(x.c)}"><header><input id="n${x.c}" placeholder="Scrivi un nome" aria-label="Nome sulla cartella ${x.c}" maxlength="24" autocomplete="off"><span class="cd">N. ${x.c}</span><button class="x" aria-label="Elimina la cartella ${x.c}">×</button></header><div class="grid">${grid(x.c,"button")}</div><footer></footer></article>`).join("");
   L.forEach(x=>{$("#n"+x.c).value=x.n||""});rM();high=top5().l};
 $("#pick .n").onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.q,i=sel.indexOf(c);i<0?sel.push(c):sel.splice(i,1);b.setAttribute("aria-pressed",i<0);rK()};
@@ -442,7 +512,7 @@ const go=h=>{location.hash=h;show()};
 $("#toT").onclick=()=>go("tabellone");$("#toC").onclick=()=>go("cartelle");
 document.querySelectorAll(".home").forEach(b=>b.onclick=()=>go("inizio"));
 addEventListener("hashchange",show);
-const all=()=>{const T=S.T;$("#price").value=T.price;$("#ncar").value=T.ncar;$("#oB").checked=T.board;$("#oV").checked=T.voice;$("#oS").checked=T.smorfia;$("#auto").value=T.auto;rT();rC();show()};
+const all=()=>{const T=S.T;$("#price").value=T.price;$("#oB").checked=T.board;$("#oV").checked=T.voice;$("#oS").checked=T.smorfia;$("#auto").value=T.auto;rT();rC();show()};
 all();
 /* schermo sempre acceso mentre si gioca */
 let lock=null;const wake=async()=>{try{if(!$("#home").hidden){await lock?.release();lock=null}else if(document.visibilityState==="visible"&&(!lock||lock.released))lock=await navigator.wakeLock.request("screen")}catch{}};
