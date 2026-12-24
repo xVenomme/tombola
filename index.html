@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Tombola di Natale</title>
+<meta name="description" content="La tombola di famiglia sul telefono: tabellone, cartelle casuali, ambo, terno, quaterna, cinquina e tombola.">
+<meta property="og:title" content="Tombola di Natale">
+<meta property="og:description" content="Apri, scegli quante cartelle vuoi e gioca con noi!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xvenomme.github.io/tombola/">
+<meta property="og:image" content="https://xvenomme.github.io/tombola/anteprima.png">
+<meta name="theme-color" content="#b5121f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23edbb6c'/%3E%3Ccircle cx='16' cy='16' r='11.5' fill='none' stroke='%23b67a2e' stroke-width='1.5'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Rockwell,Georgia,serif' font-weight='900' font-size='15' fill='%238f0e18'%3E25%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="font/alfa-slab-one.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Alfa Slab One";src:url(font/alfa-slab-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Asap;src:url(font/asap.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--cloth:#b5121f;--deep:#7d0b15;--paper:#fff;--ink:#2a0d10;--soft:#6d4a4c;--line:#ecdcd9;--sun:#ffc928;--peel:#c4540a;--slab:"Alfa Slab One",Rockwell,Georgia,serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--cloth:#5c0a14;--deep:#36050b;--paper:#fbf1e6;--line:#e6d3c8}}
+:root[data-theme=dark]{--cloth:#5c0a14;--deep:#36050b;--paper:#fbf1e6;--line:#e6d3c8}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;color:#fff;font:16px/1.5 Asap,system-ui,sans-serif;overflow-x:clip;background:var(--cloth) linear-gradient(90deg,#ffffff12 50%,#0000 50%) 0 0/44px 44px;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#ffffff12 50%,#0000 50%) 0 0/44px 44px}
+h1,h2,h3{font-family:var(--slab);font-weight:400;line-height:1.05;margin:0}p{margin:0}
+button,input,select{font:inherit;color:var(--ink)}
+button{min-height:44px;border:0;border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer;background:var(--paper);touch-action:manipulation}
+.go{background:var(--sun);box-shadow:0 4px 0 #b37f00}.go:active{transform:translateY(3px);box-shadow:0 1px 0 #b37f00}
+.go:disabled{background:#d9c9a0;box-shadow:none;cursor:default}
+.ghost{background:#0000;color:#fff;box-shadow:inset 0 0 0 2px #ffffffa6}
+.line{background:#0000;box-shadow:inset 0 0 0 2px #c9aaa6}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+input,select{min-height:44px;border:2px solid #c9aaa6;border-radius:8px;padding:6px 10px;background:#fff;width:100%}
+.wrap{max-width:1180px;margin:auto;padding:8px 16px 32px}
+.paper{background:var(--paper);color:var(--ink);border-radius:14px;padding:16px;box-shadow:0 6px 0 var(--deep)}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:14px}.bar h1{font-size:26px;flex:1}.bar button{padding:6px 14px}
+.tok{display:grid;place-items:center;flex:none;border-radius:50%;font-family:var(--slab);color:#8f0e18;line-height:1;background:radial-gradient(circle at 36% 28%,#ffe3ac,#edbb6c 58%,#c98d3d);box-shadow:inset 0 0 0 2px #b67a2e,inset 0 0 0 .22em #f3cb86,0 4px 0 #0003}
+.gar{position:relative;height:58px;background:var(--g1) 50% 0/240px 58px repeat-x;pointer-events:none}.gar::after{content:"";position:absolute;inset:0;background:var(--g2) 50% 0/240px 58px repeat-x;animation:luci 1.6s ease-in-out infinite alternate}@keyframes luci{0%{opacity:.15}}
+.star{position:fixed;z-index:9;top:-40px;width:30px;height:30px;pointer-events:none;background:#ffc928;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:cade 2.6s cubic-bezier(.4,.1,.8,1) forwards}.star:nth-child(3n){background:#fff}@keyframes cade{100%{transform:translateY(112vh) rotate(500deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="gar" id="gar"></div>
+
+<style>
+#home{position:relative;overflow:hidden}#home .wrap{max-width:760px;padding-top:4px;text-align:center;position:relative}
+.neve i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.75;animation:neve linear infinite}@keyframes neve{100%{transform:translate(30px,900px)}}
+#home h1{font-size:clamp(56px,17vw,112px);text-shadow:0 5px 0 var(--deep)}#home h1 span{display:block;font-size:.42em;line-height:1.15}
+#home svg.pic{display:block;width:100%;max-width:560px;margin:4px auto -6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.two button{padding:14px 10px;text-align:center;line-height:1.25;font-size:19px}.two small{display:block;font-weight:400;font-size:14px;margin-top:2px}
+.two button:last-child{box-shadow:0 4px 0 #cdb1ad}
+.how{text-align:left;display:grid;gap:18px}
+.how h2{font-size:24px}.how ol{margin:10px 0 0;padding-left:1.3em;display:grid;gap:8px}.how li::marker{font-weight:700;color:var(--cloth)}
+.wa{display:grid;place-items:center;min-height:48px;width:100%;border-radius:10px;background:#14703c;color:#fff;font-weight:700;text-decoration:none;padding:8px 14px}
+#qr{display:grid;gap:10px;justify-items:center;text-align:center}#qr svg{width:min(100%,220px);height:auto}
+@media(min-width:640px){.how.q{grid-template-columns:minmax(0,1fr) 230px;align-items:center}}
+</style>
+<main id="home">
+<div class="neve" id="neve" aria-hidden="true"></div>
+<div class="wrap">
+<h1>Tombola<span>di Natale</span></h1>
+<svg class="pic" viewBox="0 0 400 262" role="img" aria-label="Il panariello di vimini con fiocco e agrifoglio, i numeri della tombola, due cartelle e un mandarino">
+<defs>
+<pattern id="wk" width="20" height="14" patternUnits="userSpaceOnUse"><rect width="20" height="14" fill="#9a5f22"/><rect x=".8" y=".8" width="18.4" height="5.6" rx="2.8" fill="#dba250"/><rect x="-9.2" y="7.8" width="18.4" height="5.6" rx="2.8" fill="#c98b3a"/><rect x="10.8" y="7.8" width="18.4" height="5.6" rx="2.8" fill="#c98b3a"/></pattern>
+<radialGradient id="wd" cx=".36" cy=".28" r=".8"><stop offset="0" stop-color="#ffe3ac"/><stop offset=".6" stop-color="#edbb6c"/><stop offset="1" stop-color="#c98d3d"/></radialGradient>
+<clipPath id="bk"><path d="M122 214C96 160 146 128 154 76H246C254 128 304 160 278 214Q200 242 122 214Z"/></clipPath>
+</defs>
+<ellipse cx="208" cy="232" rx="178" ry="20" fill="#0003"/>
+<g id="pini"></g>
+<g id="pc"></g>
+<g id="pt1"></g>
+<path d="M122 214C96 160 146 128 154 76H246C254 128 304 160 278 214Q200 242 122 214Z" fill="url(#wk)"/>
+<g clip-path="url(#bk)"><path d="M218 60C232 130 262 160 232 244H320V60Z" fill="#5b2f0a" opacity=".32"/><path d="M160 70C156 130 120 160 132 226L146 230C134 168 168 130 172 70Z" fill="#fff" opacity=".2"/><path d="M130 122Q200 142 270 122V140Q200 160 130 140Z" fill="#c9182a"/><path d="M130 136Q200 156 270 136V140Q200 160 130 140Z" fill="#8a0c19"/></g>
+<path d="M148 76A52 13 0 0 0 252 76" fill="none" stroke="#7a4715" stroke-width="13" stroke-linecap="round"/><path d="M148 75A52 13 0 0 0 252 75" fill="none" stroke="#e8b365" stroke-width="9" stroke-linecap="round" stroke-dasharray="7 11"/>
+<path d="M196 150l-22 40 12-3 6 10 12-44ZM204 150l22 40-12-3-6 10-12-44Z" fill="#a50f1f"/>
+<path d="M200 150C180 124 152 128 156 146S184 168 200 150C216 168 240 164 244 146S220 124 200 150Z" fill="#dc2336"/><path d="M200 150C186 140 170 138 164 146 176 146 188 148 200 150ZM200 150C214 140 230 138 236 146 224 146 212 148 200 150Z" fill="#8a0c19"/>
+<g fill="#1f8a4c" stroke="#0d4f29" stroke-width="1.2" stroke-linejoin="round"><path d="M198 146c-8 2-9-5-16-3 0-6-8-6-11-12 6 0 7-7 13-6 1-5 9-3 12 3 4 5 5 12 2 18Z"/><path d="M202 146c8 2 9-5 16-3 0-6 8-6 11-12-6 0-7-7-13-6-1-5-9-3-12 3-4 5-5 12-2 18Z"/></g>
+<g fill="#ffc928"><circle cx="200" cy="141" r="5.5"/><circle cx="193" cy="149" r="5.5"/><circle cx="207" cy="149" r="5.5"/></g><g fill="#fff" opacity=".8"><circle cx="198.500" cy="139" r="1.500"/><circle cx="191.500" cy="147" r="1.500"/><circle cx="205.500" cy="147" r="1.500"/></g>
+<g id="pt2"></g>
+<g transform="translate(366 232)"><ellipse cx="2" cy="17" rx="25" ry="6" fill="#0003"/><circle r="21" fill="#ee7d18"/><path d="M-6 20A21 21 0 0 0 14-15.500 25 25 0 0 1-6 20Z" fill="#c4540a"/><ellipse cx="-8" cy="-9" rx="6" ry="4" fill="#ffb765" transform="rotate(-35 -8 -9)"/><path d="M0-19C6-34 22-32 26-26 18-18 8-16 0-19Z" fill="#1f8a4c"/><path d="M0-19Q12-26 26-26" fill="none" stroke="#0d4f29" stroke-width="1.300"/></g>
+<g fill="#ee7d18"><path d="M148 246c2-9 14-12 24-7-3 8-14 13-24 7Z"/><path d="M34 238c6-8 18-7 24 0-6 6-17 7-24 0Z" fill="#d9660f"/></g>
+</svg>
+<div class="two">
+<button class="go" id="toT">Tabellone<small id="hT">Estrai e chiama i numeri</small></button>
+<button id="toC">Cartelle<small id="hC">Gioca dal tuo telefono</small></button>
+</div>
+<section class="paper how q">
+<div>
+<h2>Come si gioca</h2>
+<ol>
+<li>Una persona sola apre il <b>Tabellone</b>, estrae i numeri e li chiama a voce. Li vede solo lei.</li>
+<li>Gli altri aprono la stessa pagina, scelgono quante <b>Cartelle</b> vogliono e toccano i numeri che sentono.</li>
+<li>Chi fa ambo, terno, quaterna, cinquina o tombola lo grida e dà il <b>codice</b> della cartella: il tabellone controlla se è valido.</li>
+</ol>
+</div>
+<div id="qr"><svg viewBox="-2 -2 33 33" role="img" aria-label="Codice QR del sito" shape-rendering="crispEdges"><path d="M-2-2h33v33h-33z" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM22 10h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM0 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM28 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM0 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM12 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM26 18h1v1h-1zM0 19h1v1h-1zM3 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1z" fill="#2a0d10"/></svg><p>Inquadra e gioca</p><a class="wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=Giochiamo%20a%20tombola!%20Apri%20il%20link%20e%20prendi%20le%20cartelle%3A%20https%3A%2F%2Fxvenomme.github.io%2Ftombola%2F">Invita su WhatsApp</a></div>
+</section>
+</div>
+</main>
+
+<style>
+#tab .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}
+#big{width:124px;height:124px;font-size:62px}#big.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{0%{transform:translateY(-50px) rotate(-60deg) scale(.4)}}
+#sm1{font-size:25px;font-family:var(--slab);line-height:1.1;overflow-wrap:anywhere}#sm2{color:var(--soft);margin-top:4px}
+#pal{margin-top:8px;font-weight:700}#pal b{background:var(--sun);border-radius:6px;padding:2px 8px}
+.last{grid-column:1/-1;display:flex;align-items:center;gap:7px;margin-top:10px;min-height:44px}.last .tok{width:36px;height:36px;font-size:17px;box-shadow:inset 0 0 0 1.5px #b67a2e}.last span{flex:1;font-size:14px;color:var(--soft);text-align:right}.last button{padding:6px 10px;font-size:14px}
+#won{background:var(--sun);color:var(--ink);border-radius:12px;padding:12px 14px;margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}#won p{flex:1 1 200px;font-weight:600}
+#board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;margin-top:14px}
+#board>div:nth-child(4n+2),#board>div:nth-child(4n+3){background:#eaf4ec}
+#board>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:8px;background:#f9eeeb;padding:2px}
+#board i{font-style:normal;margin:1px;aspect-ratio:1;display:grid;place-items:center;font-family:var(--slab);font-size:clamp(14px,4vw,16px);color:#8a6a6a;border-radius:50%;line-height:1}
+#board i.on{background:radial-gradient(circle at 32% 24%,#f0727c,#c0162a 38%,#940b18);color:#fff}#board>div:nth-child(4n+2) i.on,#board>div:nth-child(4n+3) i.on{background:radial-gradient(circle at 32% 24%,#5fbf85,#187a42 38%,#0d5a2d)}#board i.now,#board>div:nth-child(n) i.now{background:radial-gradient(circle at 32% 24%,#fff3c4,#ffc928 45%,#e6a800);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+#prz{list-style:none;margin:10px 0 0;padding:0}#prz li{display:flex;align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--line);padding:2px 0}#prz li.act{font-weight:700}#prz h3{font-size:18px;width:104px}#prz .e{width:66px;font-variant-numeric:tabular-nums}#prz .w{flex:1;overflow-wrap:anywhere;color:var(--soft)}#prz .act .w{color:var(--ink)}#prz button{padding:4px 10px;font-size:14px}
+#tab h2,#car h2,dialog h2{font-size:21px}
+.set{display:grid;gap:12px;margin-top:12px}.set .r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}.set label{font-size:15px;font-weight:600}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px}.chk input{width:24px;height:24px;min-height:0;flex:none;accent-color:#b5121f;margin:0}
+.sec{margin-top:16px}.act2{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;padding:12px 0 14px;margin-top:4px}
+.act2 button{min-height:58px;font-size:18px}.act2 .go{flex:1.5;font-size:21px}.act2 button:last-child{flex:1;box-shadow:0 4px 0 #cdb1ad}
+.note{font-size:14px;color:var(--soft)}
+@media(min-width:900px){#tab .g{display:grid;grid-template-columns:400px minmax(0,1fr);gap:0 24px;align-items:start}#tab .l{grid-row:1}#tab .act2{grid-column:1;grid-row:2}#tab .rr{grid-column:2;grid-row:1/4}#board{margin-top:0;gap:14px;padding:16px}#board i{font-size:clamp(20px,2.3vw,30px)}#tab .m{grid-column:1;grid-row:3}}
+</style>
+<main id="tab" hidden>
+<div class="wrap">
+<div class="bar"><button class="ghost home">Inizio</button><h1>Tabellone</h1></div>
+<div class="g">
+<div class="l">
+<section class="paper top">
+<div class="tok" id="big"></div>
+<div aria-live="polite"><p id="sm1"></p><p id="sm2"></p><p id="pal"></p></div>
+<div class="last"><div id="l5" style="display:flex;gap:6px"></div><span id="cnt"></span><button class="line" id="undo">Annulla</button></div>
+</section>
+<div id="won" role="status" hidden><p id="wonT"></p><button id="wonB">Assegna</button></div>
+</div>
+<div class="rr"><section class="paper" id="board" aria-label="Numeri da 1 a 90"></section></div>
+<div class="m">
+<section class="paper sec"><h2>Premi</h2><ul id="prz"></ul></section>
+<section class="paper sec"><h2>Impostazioni</h2>
+<div class="set">
+<div class="r"><label for="price">Prezzo a cartella (€)<input id="price" inputmode="decimal" placeholder="es. 0,20" autocomplete="off"></label><label for="ncar">Cartelle vendute<input id="ncar" inputmode="numeric" placeholder="es. 12" autocomplete="off"></label></div>
+<p class="note" id="mp"></p>
+<label class="chk"><input type="checkbox" id="oB">Il tabellone gioca con le sue 6 cartelle</label>
+<label class="chk"><input type="checkbox" id="oV">Fai leggere i numeri al telefono</label>
+<label class="chk"><input type="checkbox" id="oS">Smorfia napoletana</label>
+<label for="auto">Estrazione<select id="auto"><option value="0">A mano, un tocco per numero</option><option value="5">Automatica, ogni 5 secondi</option><option value="8">Automatica, ogni 8 secondi</option><option value="12">Automatica, ogni 12 secondi</option></select></label>
+<button class="line" id="newT">Nuova partita</button>
+</div></section>
+</div>
+<div class="act2"><button class="go" id="draw">Estrai</button><button id="chk">Verifica cartella</button></div>
+</div>
+</div>
+</main>
+
+<style>
+#pick{text-align:center}#pick h2{font-size:26px;margin-bottom:6px}#pick .n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 6px}#pick .n button{font:400 30px/1 var(--slab);min-height:72px}#more{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:14px}#more input{width:84px;text-align:center}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}#cards>.card{max-width:560px;width:100%;justify-self:center}
+.card{container-type:inline-size;--k:#14703c;background:var(--k);border-radius:12px;padding:8px;box-shadow:0 6px 0 var(--deep);color:#fff}
+.card header{display:flex;align-items:center;gap:8px;margin-bottom:7px}.card header input{flex:1;min-height:40px;border:0;background:#ffffff2e;color:#fff;font-weight:700}.card header input::placeholder{color:#fff;opacity:.85;font-weight:400}
+.card .cd{font:400 21px/1 var(--slab);white-space:nowrap}.card .x{background:#0000;color:#fff;padding:0;width:40px;min-height:40px;font-size:24px;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;background:var(--k);border-radius:6px;overflow:hidden}
+.grid>*{height:clamp(46px,12.5vw,58px);min-height:0;border-radius:0;padding:0;display:grid;place-items:center;background:#fff;color:#2a0d10;font:400 clamp(15px,5cqw,28px)/1 var(--slab)}
+.grid i{background:var(--fio) 50%/60% no-repeat color-mix(in srgb,var(--k) 38%,#fff)}
+.grid .on{color:#fff;background:#fff;position:relative;isolation:isolate}.grid .on::before{content:"";position:absolute;inset:3px 0;z-index:-1;background:radial-gradient(ellipse at 34% 24%,#f29a3c,var(--peel) 58%);border-radius:58% 42% 50% 50%/46% 52% 48% 54%;transform:rotate(-7deg)}
+.grid .win::before{background:radial-gradient(ellipse at 34% 24%,#e4404c,#a50f1b 60%)}
+.card footer{padding:8px 4px 2px;font-size:15px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}.tools form{grid-column:1/-1;display:flex;gap:10px}.tools form button{flex:none}
+#hint{margin-bottom:14px}
+#yes{position:sticky;bottom:12px;z-index:3;margin-top:16px;background:var(--sun);color:var(--ink);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 5px 0 #b37f00;animation:up .35s cubic-bezier(.2,1.5,.4,1)}@keyframes up{0%{transform:translateY(60px)}}#yes h2{font-size:30px}#yes div{flex:1}#yes b{white-space:nowrap}
+dialog{border:0;border-radius:16px;padding:18px;width:min(520px,calc(100vw - 24px));background:var(--paper);color:var(--ink);max-height:calc(100% - 24px)}dialog::backdrop{background:#2a0508b8}
+dialog .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}dialog .hd h2{flex:1}
+label[for=code]{display:block;margin-bottom:10px}#code{font:400 30px/1 var(--slab);text-align:center;letter-spacing:.08em;min-height:60px}
+#res{margin-top:14px;display:grid;gap:12px}#res .card{box-shadow:none}#vm{font-weight:600;font-size:18px}#vm.ok{background:#1c7a45;color:#fff;border-radius:10px;padding:10px 14px}#vm.no{background:#f7dcd8;border-radius:10px;padding:10px 14px}
+#asg{display:grid;gap:10px}
+</style>
+<main id="car" hidden>
+<div class="wrap">
+<div class="bar"><button class="ghost home">Inizio</button><h1>Le tue cartelle</h1></div>
+<section class="paper" id="pick"><h2>Quante cartelle prendi?</h2><p>Se qualcuno è senza telefono, prendile anche per lui: puoi scrivere un nome su ognuna.</p><div class="n"></div><form id="more"><label for="moreN">Di più?</label><input id="moreN" type="number" min="1" max="30" inputmode="numeric" placeholder="10"><button class="line">Prendi</button></form><p style="margin-top:12px">I numeri sono casuali: ogni cartella è diversa.</p></section>
+<p id="hint">Ascolta chi ha il tabellone e tocca il numero su ogni cartella che ce l’ha. Tocca ancora per toglierlo.</p>
+<div id="cards"></div>
+<div id="yes" role="status" hidden><div><h2 id="yT"></h2><p>Gridalo e dai al tabellone il codice <b id="yC"></b></p></div><button id="yX">Chiudi</button></div>
+<div class="tools" id="tools">
+<button id="add">Aggiungi una cartella</button><button id="clr">Togli i segni</button><button id="mix">Cambia i numeri</button><button id="del">Ricomincia da zero</button>
+<form id="rec"><input id="rcode" inputmode="numeric" maxlength="7" placeholder="Recupera con il codice" aria-label="Codice della cartella da recuperare" autocomplete="off"><button>Recupera</button></form>
+<p id="rmsg" role="status" style="grid-column:1/-1" hidden></p>
+</div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dT">
+<div class="hd"><h2 id="dT">Verifica cartella</h2><button class="line" id="dX">Chiudi</button></div>
+<label for="code">Codice di 6 cifre scritto sulla cartella</label>
+<input id="code" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="000 000">
+<div id="res"><p id="vm" role="status" hidden></p><div id="vc"></div>
+<form id="asg" hidden><label for="who">Chi ha vinto? Se siete in più, scrivi tutti i nomi<input id="who" autocomplete="off" maxlength="60"></label><button class="go" id="asB"></button></form></div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),K="tombola-v1",R=n=>[...Array(n).keys()];
+const P=[["Ambo",2],["Terno",3],["Quaterna",4],["Cinquina",5],["Tombola",15]],Q=[10,15,20,25];
+// numero 1..90: napoletano | italiano
+const SM=`L'Italia|l'Italia
+'A piccerella|la bambina
+'A gatta|la gatta
+'O puorco|il maiale
+'A mano|la mano
+Chella ca guarda 'nterra|quella che guarda in terra
+'O vasetto|il vasetto
+'A Maronna|la Madonna
+'A figliata|la figliolanza
+'E fasule|i fagioli
+'E suricille|i topolini
+'O surdato|il soldato
+Sant'Antonio|Sant'Antonio
+'O mbriaco|l'ubriaco
+'O guaglione|il ragazzo
+'O culo|il sedere
+'A disgrazia|la disgrazia
+'O sanghe|il sangue
+'A resata|la risata
+'A festa|la festa
+'A femmena annura|la donna nuda
+'O pazzo|il pazzo
+'O scemo|lo scemo
+'E gguardie|le guardie
+Natale|Natale
+Nanninella|la piccola Anna
+'O cantero|il vaso da notte
+'E zizze|il seno
+'O pate d''e criature|il padre dei bambini
+'E palle d''o tenente|le palle del tenente
+'O patrone 'e casa|il padrone di casa
+'O capitone|il capitone
+L'anne 'e Cristo|gli anni di Cristo
+'A capa|la testa
+L'aucelluzzo|l'uccellino
+'E castagnelle|le nacchere
+'O monaco|il frate
+'E mmazzate|le botte
+'A funa 'nganna|la fune al collo
+'A paposcia|l'ernia
+'O curtiello|il coltello
+'O ccafè|il caffè
+'Onna Pereta fore 'o barcone|la donna al balcone
+'E ccancelle|le sbarre
+'O vino buono|il vino buono
+'E denare|i denari
+'O muorto|il morto
+'O muorto che parla|il morto che parla
+'O piezzo 'e carne|il pezzo di carne
+'O ppane|il pane
+'O ciardino|il giardino
+'A mamma|la mamma
+'O viecchio|il vecchio
+'O cappiello|il cappello
+'A museca|la musica
+'A caruta|la caduta
+'O scartellato|il gobbo
+'O paccotto|il pacchetto
+'E pile|i peli
+'O lamento|il lamento
+'O cacciatore|il cacciatore
+'O muorto acciso|il morto ammazzato
+'A sposa|la sposa
+'A sciammeria|la marsina
+'O chianto|il pianto
+'E ddoie zetelle|le due zitelle
+'O totaro int''a chitarra|il totano nella chitarra
+'A zuppa cotta|la zuppa cotta
+Sott'e 'ncoppa|sottosopra
+'O palazzo|il palazzo
+L'ommo 'e niente|l'uomo da niente
+'A meraviglia|la meraviglia
+'O spitale|l'ospedale
+'A rotta|la grotta
+Pullecenella|Pulcinella
+'A funtana|la fontana
+'E riavulille|i diavoletti
+'A bella figliola|la bella ragazza
+'O mariuolo|il ladro
+'A vocca|la bocca
+'E sciure|i fiori
+'A tavula 'mbandita|la tavola imbandita
+'O maletiempo|il maltempo
+'A chiesa|la chiesa
+Ll'aneme d''o priatorio|le anime del purgatorio
+'A puteca|la bottega
+'E perucchie|i pidocchi
+'E casecavalle|i caciocavalli
+'A vecchia|la vecchia
+'A paura|la paura`.split("\n").map(r=>r.replace(/''/g,"' '").replace(/'/g,"’").split("|"));
+
+/* cartelle: il codice di 6 cifre genera sempre la stessa cartella, su ogni telefono */
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const luhn=s=>{let t=0;[...s].reverse().forEach((c,i)=>{let d=+c;if(i%2<1&&(d*=2)>9)d-=9;t+=d});return(10-t%10)%10};
+const valid=c=>/^\d{6}$/.test(c)&&luhn(c.slice(0,5))===+c[5];
+const rnd=n=>{const u=new Uint32Array(1),m=2**32-2**32%n;do crypto.getRandomValues(u);while(u[0]>=m);return u[0]%n};
+const memo={},card=code=>memo[code]??=(()=>{
+  const r=rng(Math.imul(+code,7919)),take=(a,n)=>{a=[...a];return R(n).map(()=>a.splice(Math.floor(r()*a.length),1)[0])};
+  let rows;do rows=R(3).map(()=>take(R(9),5));while(!R(9).every(c=>rows.some(x=>x.includes(c))));
+  const g=R(3).map(()=>Array(9).fill(0));
+  for(const c of R(9)){const at=R(3).filter(i=>rows[i].includes(c)),lo=c?c*10:1,hi=c===8?90:c*10+9;
+    take(R(hi-lo+1).map(i=>i+lo),at.length).sort((a,b)=>a-b).forEach((n,i)=>g[at[i]][c]=n)}
+  return g})();
+const newCode=()=>{let c;do{c=String(10000+rnd(90000));c+=luhn(c)}while(S.C.list.some(x=>x.c===c));return c};
+const nice=c=>c.slice(0,3)+" "+c.slice(3);
+const COL=["#14703c","#1f4fa3","#9a6a00","#6b3fa0","#0f6f7d"],col=c=>COL[+c.slice(0,5)%5];
+// vincita migliore: [righe di numeri], numeri usciti -> {n, i, all}
+const best=(rows,set)=>{const k=rows.map(r=>r.filter(n=>n&&set.has(n)).length),n=Math.max(...k);return{n,i:k.indexOf(n),all:k.reduce((a,b)=>a+b)}};
+const has=(b,p)=>p===4?b.all===15:b.n>=P[p][1];
+const lvl=b=>b.all===15?4:Math.min(b.n,5)-2;
+const SEC=R(6).map(s=>R(3).map(k=>R(5).map(i=>(s>>1)*30+k*10+(s%2?6:1)+i)));
+
+const fresh=()=>({T:{drawn:[],wins:{},price:"",ncar:"",board:true,voice:false,smorfia:true,auto:0},C:{list:[]}});
+let S=fresh();
+const load=d=>{if(d&&d.T&&d.C)S={T:{...fresh().T,...d.T},C:{...fresh().C,...d.C}}};
+try{load(JSON.parse(localStorage.getItem(K)))}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
+
+/* voce */
+const say=t=>{if(!S.T.voice)return;const y=self.speechSynthesis;
+  try{if(y){y.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="it-IT";const v=y.getVoices().find(v=>/^it/i.test(v.lang));if(v)u.voice=v;u.rate=.9;y.speak(u)}}catch{}};
+
+/* tabellone */
+$("#board").innerHTML=SEC.map(s=>`<div>${s.flat().map(n=>`<i data-n="${n}">${n}</i>`).join("")}</div>`).join("");
+const active=()=>P.findIndex((_,i)=>!(i in S.T.wins));
+const euro=c=>(c/100).toLocaleString("it-IT",{style:"currency",currency:"EUR"});
+const pot=()=>{const p=Math.round(parseFloat(S.T.price.replace(",","."))*100)||0,n=(parseInt(S.T.ncar)||0)+(S.T.board?6:0),t=p>0&&n>0?p*n:0;
+  const a=Q.map(q=>Math.floor(t*q/500)*5);return{t,n,p,a:[...a,t-a.reduce((x,y)=>x+y)]}};
+let timer=0;
+const stop=()=>{clearInterval(timer);timer=0;btn()};
+const btn=()=>{const b=$("#draw"),end=S.T.drawn.length>89;b.disabled=end;b.textContent=end?"Numeri finiti":timer?"Pausa":+S.T.auto?"Avvia":"Estrai"};
+const boardWin=()=>{const p=active();if(!S.T.board||p<0)return null;const d=new Set(S.T.drawn);
+  for(const s of SEC){const b=best(s,d);if(has(b,p))return{p,nums:p===4?null:s[b.i].filter(n=>d.has(n))}}return null};
+const rT=()=>{const T=S.T,n=T.drawn.at(-1),p=active(),m=pot(),d=new Set(T.drawn);
+  $("#big").textContent=n??"";
+  $("#sm1").textContent=!n?"Si comincia":T.smorfia?SM[n-1][0]:"Numero "+n;
+  $("#sm2").textContent=!n?"Quando tutti hanno le cartelle, tocca Estrai.":T.smorfia?SM[n-1][1]:"";
+  $("#pal").replaceChildren(...(p<0?["Tutti i premi assegnati"]:["In palio ",Object.assign(document.createElement("b"),{textContent:P[p][0]+(m.t?" "+euro(m.a[p]):"")})]));
+  $("#l5").replaceChildren(...T.drawn.slice(-5,-1).reverse().map(x=>Object.assign(document.createElement("div"),{className:"tok",textContent:x})));
+  $("#cnt").textContent=T.drawn.length?T.drawn.length+" su 90":"";$("#undo").hidden=!n;
+  for(const i of document.querySelectorAll("#board i")){const k=+i.dataset.n;i.className=k===n?"now":d.has(k)?"on":""}
+  const w=boardWin();$("#won").hidden=!w;if(w)$("#wonT").textContent=`Il tabellone ha fatto ${P[w.p][0].toLowerCase()}${w.nums?" con "+w.nums.join(", "):""}.`;
+  $("#prz").replaceChildren(...P.map(([name],i)=>{const li=document.createElement("li"),E=(t,c,x)=>{const e=document.createElement(t);e.className=c;e.textContent=x;li.append(e);return e};
+    if(i===p)li.className="act";E("h3","",name);if(m.t)E("span","e",euro(m.a[i]));E("span","w",i in T.wins?T.wins[i]:i===p?"In palio adesso":"");
+    if(i in T.wins)E("button","line","Togli").onclick=()=>{delete S.T.wins[i];save();rT()};return li}));
+  $("#mp").textContent=m.t?`Montepremi ${euro(m.t)}: ${m.n} cartelle${T.board?", comprese le 6 del tabellone":""}. Alla tombola va la parte più grande.`:"Scrivi prezzo e cartelle per dividere il montepremi. Lascia vuoto se giocate senza soldi.";
+  btn()};
+const draw=()=>{const T=S.T,left=R(90).map(i=>i+1).filter(n=>!T.drawn.includes(n));if(!left.length)return stop();
+  const n=left[rnd(left.length)],was=!!boardWin();T.drawn.push(n);save();
+  const b=$("#big");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");
+  const w=boardWin();if((w&&!was)||left.length<2)stop();rT();
+  say(n+(T.smorfia?". "+SM[n-1][1]:"")+(w&&!was?`. ${P[w.p][0]} al tabellone!`:""))};
+$("#draw").onclick=()=>{if(timer)return stop();draw();if(+S.T.auto&&S.T.drawn.length<90&&$("#won").hidden){timer=setInterval(draw,S.T.auto*1e3);btn()}};
+$("#undo").onclick=()=>{stop();S.T.drawn.pop();save();rT()};
+$("#wonB").onclick=()=>{const w=boardWin();if(w)S.T.wins[w.p]="Tabellone";save();rT();party()};
+for(const[id,k]of[["price","price"],["ncar","ncar"]])$("#"+id).oninput=e=>{S.T[k]=e.target.value;save();rT()};
+for(const[id,k]of[["oB","board"],["oV","voice"],["oS","smorfia"]])$("#"+id).onchange=e=>{S.T[k]=e.target.checked;save();rT()};
+$("#auto").onchange=e=>{S.T.auto=+e.target.value;stop();save()};
+const twice=(b,fn)=>{const t=b.textContent;let h=0;b.onclick=()=>{if(h){clearTimeout(h);h=0;b.textContent=t;fn()}else{b.textContent="Sicuro? Tocca ancora";h=setTimeout(()=>{h=0;b.textContent=t},3500)}}};
+twice($("#newT"),()=>{stop();S.T.drawn=[];S.T.wins={};save();rT();scrollTo(0,0)});
+
+/* disegno di una cartella */
+const grid=(code,tag)=>card(code).flat().map(n=>n?`<${tag} data-n="${n}"${tag==="button"?' type="button"':""}>${n}</${tag}>`:"<i></i>").join("");
+const paint=(el,code,set)=>{const g=card(code),b=best(g,set),full=b.all===15;
+  for(const x of el.querySelectorAll("[data-n]")){const n=+x.dataset.n,on=set.has(n);x.className=on?(full||(b.n>1&&g[b.i].includes(n))?"on win":"on"):"";if(x.tagName==="BUTTON")x.setAttribute("aria-pressed",on)}return b};
+
+/* verifica */
+const check=()=>{const c=$("#code").value.replace(/\D/g,""),m=$("#vm"),v=$("#vc");v.replaceChildren();$("#asg").hidden=true;m.hidden=c.length<6;m.className="no";if(c.length<6)return;
+  if(!valid(c)){m.textContent="Codice sbagliato: ricontrolla le cifre.";return}
+  v.innerHTML=`<div class="card" style="--k:${col(c)}"><div class="grid">${grid(c,"span")}</div></div>`;
+  const b=paint(v,c,new Set(S.T.drawn)),l=lvl(b),p=active(),got=l>=0?P[l][0]:"";
+  if(p<0){m.textContent="I premi sono già stati tutti assegnati.";return}
+  // chi supera il premio in palio lo vince comunque
+  if(has(b,p)){m.className="ok";m.textContent=p===4?"Tombola valida!":`${P[p][0]} valido nella riga ${b.i+1}!`.replace(/^(Quaterna|Cinquina) valido/,"$1 valida");$("#asg").hidden=false;$("#asB").textContent="Assegna "+P[p][0].toLowerCase()}
+  else m.textContent=p===4?`Non è tombola: mancano ${15-b.all} numeri.`:`Niente ${P[p][0].toLowerCase()}: la riga migliore ha ${b.n===1?"1 numero uscito":b.n+" numeri usciti"}.`};
+$("#chk").onclick=()=>{stop();$("#code").value="";$("#who").value="";check();$("#dlg").showModal();$("#code").focus()};
+$("#dX").onclick=()=>$("#dlg").close();$("#dlg").onclick=e=>{if(e.target===$("#dlg"))$("#dlg").close()};
+$("#code").oninput=check;
+$("#asg").onsubmit=e=>{e.preventDefault();const p=active();if(p>=0)S.T.wins[p]=$("#who").value.trim()||"Cartella "+nice($("#code").value.replace(/\D/g,""));save();rT();$("#dlg").close();party()};
+
+/* stelle che cadono quando si vince */
+const party=()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const w=document.createElement("div");w.innerHTML=R(26).map(()=>`<i class="star" style="left:${rnd(96)}%;animation-delay:${rnd(9)/10}s;scale:${.5+rnd(8)/10}"></i>`).join("");document.body.append(w);setTimeout(()=>w.remove(),4200)};
+/* cartelle */
+$("#pick .n").innerHTML=R(6).map(i=>`<button class="go" data-q="${i+1}">${i+1}</button>`).join("");
+const mk=x=>new Set(x.m||[]),byC=c=>S.C.list.find(x=>x.c===c);
+const top5=()=>{return S.C.list.reduce((a,x)=>{const l=lvl(best(card(x.c),mk(x)));return l>a.l?{l,c:x.c}:a},{l:-1,c:""})};
+let high=-1;
+const rM=()=>{document.querySelectorAll("#cards .card").forEach(el=>{const b=paint(el,el.dataset.c,mk(byC(el.dataset.c))),l=lvl(b);
+  el.querySelector("footer").textContent=b.all===15?"Tombola!":(l>=0?`${P[l][0]} nella riga ${b.i+1}. `:"")+(b.all>=10?`Alla tombola ${b.all===14?"manca 1 numero":"mancano "+(15-b.all)+" numeri"}.`:b.all?`${b.all} ${b.all===1?"numero segnato":"numeri segnati"} su 15.`:"Nessun numero segnato.")})};
+const rC=()=>{const L=S.C.list,no=!L.length;$("#pick").hidden=!no;$("#hint").hidden=no;for(const i of["add","clr","mix","del"])$("#"+i).hidden=no;
+  $("#cards").innerHTML=L.map(x=>`<article class="card" data-c="${x.c}" style="--k:${col(x.c)}"><header><input id="n${x.c}" placeholder="Scrivi un nome" aria-label="Nome sulla cartella ${nice(x.c)}" maxlength="24" autocomplete="off"><span class="cd">${nice(x.c)}</span><button class="x" aria-label="Elimina la cartella ${nice(x.c)}">×</button></header><div class="grid">${grid(x.c,"button")}</div><footer></footer></article>`).join("");
+  L.forEach(x=>{$("#n"+x.c).value=x.n||""});rM();high=top5().l};
+const addC=c=>{S.C.list.push({c,n:""});save();rC()};
+const deal=q=>{R(q).forEach(()=>S.C.list.push({c:newCode(),n:""}));save();rC();scrollTo(0,0)};
+$("#pick .n").onclick=e=>{const q=+e.target.dataset.q;if(q)deal(q)};
+$("#more").onsubmit=e=>{e.preventDefault();const q=Math.min(30,parseInt($("#moreN").value)||0);if(q>0)deal(q)};
+$("#add").onclick=()=>addC(newCode());
+$("#cards").oninput=e=>{const x=S.C.list.find(x=>"n"+x.c===e.target.id);if(x){x.n=e.target.value;save()}};
+let del=0;
+$("#cards").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.n){const n=+b.dataset.n,x=byC(b.closest(".card").dataset.c),m=x.m??=[],i=m.indexOf(n);i<0?m.push(n):m.splice(i,1);save();rM();
+    const t=top5();if(t.l>high){$("#yT").textContent=P[t.l][0]+"!";$("#yC").textContent=nice(t.c);$("#yes").hidden=true;void $("#yes").offsetWidth;$("#yes").hidden=false;party()}else if(t.l<high)$("#yes").hidden=true;high=t.l;return}
+  if(b.className==="x"){if(del!==b){del=b;b.textContent="?";b.style.background="#0005";setTimeout(()=>{if(b.isConnected){b.textContent="×";b.style.background=""}if(del===b)del=0},3000);return}
+    del=0;const c=b.closest(".card").dataset.c;S.C.list=S.C.list.filter(x=>x.c!==c);$("#yes").hidden=true;save();rC()}};
+$("#yX").onclick=()=>$("#yes").hidden=true;
+twice($("#mix"),()=>{const nn=S.C.list.map(x=>x.n);S.C.list=[];nn.forEach(n=>S.C.list.push({c:newCode(),n}));$("#yes").hidden=true;save();rC();scrollTo(0,0)});
+twice($("#del"),()=>{S.C.list=[];$("#yes").hidden=true;save();rC();scrollTo(0,0)});
+twice($("#clr"),()=>{S.C.list.forEach(x=>x.m=[]);$("#yes").hidden=true;save();rC();scrollTo(0,0)});
+$("#rec").onsubmit=e=>{e.preventDefault();const c=$("#rcode").value.replace(/\D/g,""),m=$("#rmsg");m.hidden=false;
+  if(!valid(c))m.textContent="Codice sbagliato: servono le 6 cifre scritte sulla cartella.";
+  else if(S.C.list.some(x=>x.c===c))m.textContent="Questa cartella ce l'hai già.";
+  else{addC(c);$("#rcode").value="";m.textContent="Cartella "+nice(c)+" recuperata."}};
+
+/* decorazioni di Natale */
+const svg=(w,h,x)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${x}</svg>`)}")`;
+const pr=rng(24),sw=t=>[t*240,4+26*Math.sin(Math.PI*t)],BU=["#ffc928","#fff","#4fa3ff","#ffc928","#ff8a3c","#fff"];
+const ago=(x,y,a,l,c,w=2)=>`<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a)*l).toFixed(1)} ${(Math.sin(a)*l).toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const GR=["#0b4a27","#14703c","#2c9a5b"];
+const dec=document.documentElement.style;
+dec.setProperty("--g1",svg(240,58,R(3).map(k=>R(120).map(i=>{const[x,y]=sw((i+pr())/120);return[-240,0,240].map(d=>ago(x+d,y,Math.PI/2+(pr()-.5)*4.4,16-k*3,GR[k],2.4)).join("")}).join("")).join("")+BU.map((c,i)=>{const[x,y]=sw((i+.5)/6);return`<rect x="${x-3}" y="${y+5}" width="6" height="6" rx="1" fill="#3a1d06"/><ellipse cx="${x}" cy="${y+17}" rx="5.5" ry="8" fill="${c}"/><ellipse cx="${x-1.8}" cy="${y+14}" rx="1.4" ry="2.6" fill="#fff" opacity=".8"/>`}).join("")));
+dec.setProperty("--g2",svg(240,58,`<defs>${BU.map((c,i)=>`<radialGradient id="b${i}"><stop stop-color="${c}" stop-opacity=".85"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join("")}</defs>`+BU.map((c,i)=>{const[x,y]=sw((i+.5)/6);return`<circle cx="${x}" cy="${y+16}" r="17" fill="url(#b${i})"/>`}).join("")));
+dec.setProperty("--fio",svg(24,24,`<g stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none">${R(6).map(i=>`<path transform="rotate(${i*60} 12 12)" d="M12 12V2.500M12 6l-2.500-2M12 6l2.500-2"/>`).join("")}</g>`));
+$("#neve").innerHTML=R(26).map(()=>{const s=3+rnd(6),t=9+rnd(10);return`<i style="left:${rnd(100)}%;width:${s}px;height:${s}px;animation-duration:${t}s;animation-delay:-${rnd(t*10)/10}s"></i>`}).join("");
+const ramo=(x,y,a,L)=>{const c=Math.cos(a),s=Math.sin(a);return`<path d="M${x} ${y}L${x+c*L} ${y+s*L}" stroke="#5b2f0a" stroke-width="4" stroke-linecap="round"/>`+R(3).map(k=>R(26).map(i=>{const t=(i+pr())/26*L;return[-1,1].map(d=>ago(x+c*t,y+s*t,a+d*(.75-k*.18),(26-t/L*12)*(1-k*.14),GR[k],2.6)).join("")}).join("")).join("")};
+const palla=(x,y,r,c,d)=>`<path d="M${x} ${y-r-12}V${y-r}" stroke="#ffe9a8" stroke-width="1.5"/><rect x="${x-4}" y="${y-r-4}" width="8" height="6" rx="1.500" fill="#d99a00"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><path d="M${x-r*.3} ${y+r*.95}A${r} ${r} 0 0 0 ${x+r*.7} ${y-r*.71} ${r*1.2} ${r*1.2} 0 0 1 ${x-r*.3} ${y+r*.95}Z" fill="${d}"/><ellipse cx="${x-r*.38}" cy="${y-r*.42}" rx="${r*.24}" ry="${r*.16}" fill="#fff" opacity=".8"/>`;
+$("#pini").innerHTML=ramo(172,104,-2.55,116)+ramo(228,104,-.6,116)+ramo(166,120,3.1,140)+ramo(234,120,.04,140)+palla(84,76,17,"#ffc928","#d99a00")+palla(318,74,17,"#4a8fe0","#1f4fa3");
+/* disegno iniziale */
+const tk=(n,x,y,r,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><circle r="${r}" cy="${r*.12}" fill="#8a5a1f"/><circle r="${r}" fill="url(#wd)"/><circle r="${r*.76}" fill="none" stroke="#b67a2e" stroke-width="1.6"/><text text-anchor="middle" y="${r*.33}" font-size="${r*.95}" font-family="Alfa Slab One,Rockwell,serif" fill="#8f0e18">${n}</text></g>`;
+const pc=(code,x,y,a,k)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="3" y="5" width="156" height="78" rx="6" fill="#0003"/><rect width="156" height="78" rx="6" fill="${k}"/>${card(code).map((r,j)=>r.map((n,i)=>`<rect x="${6+i*16.1}" y="${6+j*22.3}" width="15" height="21" fill="${n?"#fff":"#ffffff59"}"/>${n?`<text x="${13.5+i*16.1}" y="${20.5+j*22.3}" text-anchor="middle" font-size="10" font-family="Alfa Slab One,Rockwell,serif" fill="#2a0d10">${n}</text>`:""}`).join("")).join("")}</g>`;
+$("#pc").innerHTML=pc("250120",2,148,-13,"#1f4fa3")+pc("901235",248,112,13,"#14703c");
+$("#pt1").innerHTML=`<ellipse cx="200" cy="74" rx="52" ry="14" fill="#3a1d06"/>`+tk(48,178,56,20,-14)+tk(8,222,54,20,16)+tk(33,200,42,22,4);
+$("#pt2").innerHTML=tk(25,92,204,36,-8)+tk(90,312,206,33,10)+tk(77,268,226,22,-12)+tk(13,140,228,19,14);
+
+/* viste */
+const show=()=>{const h=location.hash.slice(1),v=h==="tabellone"?"tab":h==="cartelle"?"car":"home";if(v!=="tab"&&timer)stop();
+  for(const i of["home","tab","car"])$("#"+i).hidden=i!==v;
+  if(v==="home"){$("#hT").textContent=S.T.drawn.length?`Riprendi: ${S.T.drawn.length} numeri usciti`:"Estrai e chiama i numeri";const n=S.C.list.length;$("#hC").textContent=n?`Riprendi: ${n} in mano`:"Gioca dal tuo telefono"}scrollTo(0,0)};
+const go=h=>{location.hash=h;show()};
+$("#toT").onclick=()=>go("tabellone");$("#toC").onclick=()=>go("cartelle");
+document.querySelectorAll(".home").forEach(b=>b.onclick=()=>go("inizio"));
+addEventListener("hashchange",show);
+const all=()=>{const T=S.T;$("#price").value=T.price;$("#ncar").value=T.ncar;$("#oB").checked=T.board;$("#oV").checked=T.voice;$("#oS").checked=T.smorfia;$("#auto").value=T.auto;rT();rC();show()};
+all();
+/* schermo sempre acceso mentre si gioca */
+let lock=null;const wake=async()=>{try{if(!$("#home").hidden){await lock?.release();lock=null}else if(document.visibilityState==="visible"&&(!lock||lock.released))lock=await navigator.wakeLock.request("screen")}catch{}};
+addEventListener("visibilitychange",wake);addEventListener("click",wake);
+}
+</script>
+</body>
+</html>
